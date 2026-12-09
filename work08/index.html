@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ТехноМир — магазин электроники</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header__top">
+      <h1 class="logo"><a href="#">ТехноМир</a></h1>
+      <!-- Навигация по требованию: на мобильном скрыта/бургер, на десктопе в строку -->
+      <nav class="nav">
+        <button class="nav__burger" aria-label="Меню">Меню</button>
+        <div class="nav__list">
+          <a class="nav__link" href="#">Каталог</a>
+          <a class="nav__link" href="#">Акции</a>
+          <a class="nav__link" href="#">Доставка</a>
+        </div>
+      </nav>
+      <a class="cart" href="#">Корзина <span class="cart__count">0</span></a>
+    </div>
+    <form class="search" role="search">
+      <input class="search__input" type="search" placeholder="Поиск товаров…" aria-label="Поиск товаров">
+      <button class="search__btn" type="submit">Найти</button>
+    </form>
+  </header>
+
+  <main>
+    <!-- Категории: 6 на десктопе, 2x3 на планшете, 1 на мобильном -->
+    <section class="categories">
+      <h2 class="categories__title">Категории</h2>
+      <div class="category-grid">
+        <a class="category" href="#">Смартфоны</a>
+        <a class="category" href="#">Ноутбуки</a>
+        <a class="category" href="#">Телевизоры</a>
+        <a class="category" href="#">Наушники</a>
+        <a class="category" href="#">Планшеты</a>
+        <a class="category" href="#">Умные часы</a>
+      </div>
+    </section>
+
+    <!-- Каталог: сетка карточек 4/2/1, внутри карточки Flexbox -->
+    <section class="catalog">
+      <h2 class="catalog__title">Каталог товаров</h2>
+      <div class="cards">
+        
+        <!-- Баннер акции на всю ширину -->
+        <div class="promo">
+          <h3 class="promo__title">Скидки до 30% на смартфоны</h3>
+          <p class="promo__text">Только до конца недели. Успейте купить по лучшей цене!</p>
+        </div>
+
+        <article class="card">
+          <div class="card__info">
+            <h3 class="card__name">Смартфон Galaxy X</h3>
+            <p class="card__price">49 990 ₽</p>
+          </div>
+          <button class="card__btn">В корзину</button>
+        </article>
+
+        <article class="card">
+          <div class="card__info">
+            <h3 class="card__name">Ноутбук UltraBook 14</h3>
+            <p class="card__price">72 490 ₽</p>
+          </div>
+          <button class="card__btn">В корзину</button>
+        </article>
+
+        <article class="card">
+          <div class="card__info">
+            <h3 class="card__name">Телевизор SmartTV 55"</h3>
+            <p class="card__price">54 900 ₽</p>
+          </div>
+          <button class="card__btn">В корзину</button>
+        </article>
+
+        <article class="card">
+          <div class="card__info">
+            <h3 class="card__name">Наушники AirSound</h3>
+            <p class="card__price">12 990 ₽</p>
+          </div>
+          <button class="card__btn">В корзину</button>
+        </article>
+
+        <article class="card">
+          <div class="card__info">
+            <h3 class="card__name">Планшет TabPad 10</h3>
+            <p class="card__price">31 500 ₽</p>
+          </div>
+          <button class="card__btn">В корзину</button>
+        </article>
+
+        <article class="card">
+          <div class="card__info">
+            <h3 class="card__name">Умные часы FitWatch</h3>
+            <p class="card__price">18 750 ₽</p>
+          </div>
+          <button class="card__btn">В корзину</button>
+        </article>
+
+        <article class="card">
+          <div class="card__info">
+            <h3 class="card__name">Смартфон Nova 5</h3>
+            <p class="card__price">29 990 ₽</p>
+          </div>
+          <button class="card__btn">В корзину</button>
+        </article>
+
+        <article class="card">
+          <div class="card__info">
+            <h3 class="card__name">Ноутбук ProBook 15</h3>
+            <p class="card__price">89 900 ₽</p>
+          </div>
+          <button class="card__btn">В корзину</button>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__info">г. Москва, ул. Техническая, 5</div>
+    <div class="footer__info">Ежедневно 10:00–21:00</div>
+    <div class="footer__info">+7 (900) 123-45-67</div>
+  </footer>
+
+</body>
+</html>

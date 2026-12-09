@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Вариант 3 — средняя форма</title>
+<style>
+ body { font-family: Arial, sans-serif; background: #eef1f5; padding: 24px; }
+ .card { background: #fff; max-width: 560px; margin: 0 auto; padding: 24px 28px; border-radius: 10px; }
+ label { display: block; margin: 12px 0 4px; }
+ input, select, textarea { width: 100%; padding: 9px; box-sizing: border-box; border: 1px solid #c6ccd4; border-radius: 6px; }
+ input[type="radio"] { width: auto; }
+ fieldset { border: 1px solid #c6ccd4; border-radius: 6px; margin: 14px 0; padding: 10px 14px; }
+ legend { font-weight: bold; padding: 0 6px; }
+ .inline { display: inline-block; margin-right: 14px; }
+ .hint { color: #666; font-size: 13px; }
+ .error { color: #d93025; font-size: 13px; display: block; }
+ .invalid { border-color: #d93025; background: #fdf3f2; }
+ button { margin-top: 14px; padding: 10px 24px; background: #1a73e8; color: #fff; border: 0; border-radius: 6px; }
+ .success { background: #e6f4ea; color: #137333; padding: 12px; border-radius: 6px; display: none; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div class="card">
+ <h1>Пиццерия «Пепперони» — заказ пиццы</h1>
+ <p class="hint">Поля со звёздочкой * обязательны. Доставка с 10:00 до 22:00.</p>
+
+ <form id="form1" novalidate>
+  <label for="fio">Имя *</label>
+  <input id="fio" name="fio" type="text" required minlength="2" maxlength="50"
+         placeholder="Иван" title="Имя от 2 до 50 символов">
+  <span class="error" id="err-fio"></span>
+
+  <label for="phone">Телефон *</label>
+  <input id="phone" name="phone" type="tel" required
+         pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$"
+         placeholder="+7 (912) 345-67-89" title="Формат: +7 (912) 345-67-89">
+  <span class="error" id="err-phone"></span>
+
+  <label for="addr">Адрес доставки *</label>
+  <input id="addr" name="addr" type="text" required minlength="5" maxlength="120"
+         placeholder="ул. Ленина, д. 1, кв. 2" title="Адрес от 5 до 120 символов">
+  <span class="error" id="err-addr"></span>
+
+  <fieldset>
+   <legend>Размер пиццы *</legend>
+   <label class="inline"><input type="radio" name="size" value="25" required> 25 см</label>
+   <label class="inline"><input type="radio" name="size" value="30"> 30 см</label>
+   <label class="inline"><input type="radio" name="size" value="35"> 35 см</label>
+   <span class="error" id="err-size"></span>
+  </fieldset>
+
+  <label for="dough">Тесто *</label>
+  <select id="dough" name="dough" required>
+   <option value="">— выберите тесто —</option>
+   <option value="traditional">Традиционное</option>
+   <option value="thin">Тонкое</option>
+   <option value="cheese">Сырное</option>
+  </select>
+  <span class="error" id="err-dough"></span>
+
+  <label for="time">Время доставки * (с 10:00 до 22:00)</label>
+  <input id="time" name="time" type="time" required min="10:00" max="22:00" value="12:00"
+         title="Доставка с 10:00 до 22:00">
+  <span class="error" id="err-time"></span>
+
+  <label for="comment">Комментарий</label>
+  <textarea id="comment" name="comment" rows="3" maxlength="200"
+            placeholder="Пожелания к заказу..." title="Не более 200 символов"></textarea>
+  <span class="error" id="err-comment"></span>
+
+  <button type="submit">Заказать</button>
+  <div class="success" id="success"></div>
+ </form>
+</div>
+
+<script>
+var form = document.getElementById("form1");
+
+// Правила проверки полей (текст первой найденной ошибки)
+var rules = [
+ { el: form.elements.fio, err: "err-fio",
+   msg: { valueMissing: "Укажите имя.",
+          tooShort: "Имя не короче 2 символов.",
+          tooLong: "Не более 50 символов." } },
+ { el: form.elements.phone, err: "err-phone",
+   msg: { valueMissing: "Укажите телефон.",
+          patternMismatch: "Формат: +7 (912) 345-67-89." } },
+ { el: form.elements.addr, err: "err-addr",
+   msg: { valueMissing: "Укажите адрес.",
+          tooShort: "Адрес не короче 5 символов.",
+          tooLong: "Не более 120 символов." } },
+ { el: form.elements.dough, err: "err-dough",
+   msg: { valueMissing: "Выберите тесто." } },
+ { el: form.elements.time, err: "err-time",
+   msg: { valueMissing: "Укажите время.",
+          rangeUnderflow: "Доставка с 10:00.",
+          rangeOverflow: "Доставка до 22:00." } }
+];
+
+// Проверка одного поля
+function checkField(rule) {
+ var span = document.getElementById(rule.err);
+ var key = null, k;
+ for (k in rule.msg) {
+  if (rule.el.validity[k]) { key = k; break; }
+ }
+ span.textContent = key ? rule.msg[key] : "";
+ rule.el.classList.toggle("invalid", key !== null);
+ return key === null;
+}
+
+// Radio-группа проверяется отдельно: выбран ли хоть один вариант
+function checkRadio() {
+ var span = document.getElementById("err-size");
+ var checked = form.querySelector('input[name="size"]:checked');
+ span.textContent = checked ? "" : "Выберите размер.";
+ return !!checked;
+}
+
+// Отправка: проверяем всё, показываем подтверждение с итогами
+form.addEventListener("submit", function (event) {
+ event.preventDefault();
+ var ok = true;
+ for (var i = 0; i < rules.length; i++) {
+  if (!checkField(rules[i])) ok = false;
+ }
+ if (!checkRadio()) ok = false;
+
+ var success = document.getElementById("success");
+ if (ok) {
+  var size = form.querySelector('input[name="size"]:checked').value;
+  success.innerHTML = "<strong>Заказ принят!</strong><br>" +
+   "Имя: " + form.elements.fio.value + "<br>" +
+   "Телефон: " + form.elements.phone.value + "<br>" +
+   "Адрес: " + form.elements.addr.value + "<br>" +
+   "Размер: " + size + " см<br>" +
+   "Тесто: " + form.elements.dough.options[form.elements.dough.selectedIndex].text + "<br>" +
+   "Время: " + form.elements.time.value;
+  success.style.display = "block";
+  form.reset();
+ } else {
+  success.style.display = "none";
+ }
+});
+</script>
+</body>
+</html>

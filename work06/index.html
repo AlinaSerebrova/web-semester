@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Киноафиша — вариант 9</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+<main>
+  <h1>Киноафиша</h1>
+
+  <!-- Сценарий А: фильтрация -->
+  <section>
+    <h2>Поиск фильмов</h2>
+    <label for="genre">Жанр</label>
+    <select id="genre">
+      <option value="">Все жанры</option>
+      <option value="фантастика">Фантастика</option>
+      <option value="драма">Драма</option>
+      <option value="комедия">Комедия</option>
+      <option value="триллер">Триллер</option>
+      <option value="анимация">Анимация</option>
+    </select>
+
+    <label for="maxDuration">Максимальная длительность, мин</label>
+    <input id="maxDuration" type="number" min="1" max="300" step="1" placeholder="например, 120">
+
+    <p id="filterStatus" role="status"></p>
+    <ul id="movies"></ul>
+  </section>
+
+  <!-- Сценарий В: таймер до сеанса -->
+  <section>
+    <h2>До начала сеанса</h2>
+    <p id="selectedMovie">Фильм не выбран</p>
+    <label for="showtime">Местное время устройства</label>
+    <input id="showtime" type="datetime-local">
+    <button id="startTimer" type="button">Запустить таймер</button>
+    <p id="clock" role="status">Выберите сеанс</p>
+  </section>
+
+  <!-- Сценарий С: копирование -->
+  <section>
+    <h2>Билет</h2>
+    <label for="ticketText">Информация о выбранном сеансе</label>
+    <textarea id="ticketText" rows="3" readonly></textarea>
+    <button id="copyTicket" type="button">Копировать</button>
+    <p id="copyStatus" role="status"></p>
+  </section>
+</main>
+</body>
+</html>

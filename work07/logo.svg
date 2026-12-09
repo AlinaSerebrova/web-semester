@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img">
+  <title>Доставка письма между почтовыми ящиками</title>
+  <style>
+    .envelope {
+      animation: deliver 4s ease-in-out infinite;
+    }
+    @keyframes deliver {
+      0%   { transform: translateX(0);     opacity: 1; }
+      45%  { transform: translateX(120px); opacity: 1; }
+      55%  { transform: translateX(120px); opacity: 0; }
+      90%  { transform: translateX(0);     opacity: 0; }
+      100% { transform: translateX(0);     opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .envelope { animation: none; }
+    }
+  </style>
+
+  <!-- Левый ящик -->
+  <rect x="20" y="70" width="40" height="50" rx="4" fill="#eaf5f3" stroke="#264563" stroke-width="2"/>
+  <rect x="28" y="80" width="24" height="6" rx="2" fill="#264563"/>
+
+  <!-- Правый ящик -->
+  <rect x="180" y="70" width="40" height="50" rx="4" fill="#eaf5f3" stroke="#264563" stroke-width="2"/>
+  <rect x="188" y="80" width="24" height="6" rx="2" fill="#264563"/>
+
+  <!-- Движущийся конверт -->
+  <g class="envelope">
+    <rect x="50" y="40" width="40" height="28" rx="2" fill="#ffdf92" stroke="#264563" stroke-width="2"/>
+    <path d="M50 42 L70 56 L90 42" fill="none" stroke="#264563" stroke-width="2"/>
+  </g>
+</svg>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сравнение старых атрибутов и CSS</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 1rem;
+      line-height: 1.5;
+    }
+    h2 { margin-top: 2rem; color: #204060; }
+    .row {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .old-table {
+      border: 1px solid #789;
+      padding: 8px 10px;
+      border-collapse: separate;
+    }
+    .old-table td {
+      padding: 8px 10px;
+      border: 1px solid #789;
+    }
+    .new-img {
+      float: left;
+      margin: 0 1rem 1rem 0;
+      border: 2px solid #456;
+    }
+    .new-table {
+      border-collapse: collapse;
+    }
+    .new-table td {
+      border: 1px solid #789;
+      padding: 8px 10px;
+    }
+    .clear { clear: both; }
+  </style>
+</head>
+<body>
+
+  <h1>Старые атрибуты и современные CSS-эквиваленты</h1>
+
+  <h2>Исторический вариант (не рекомендуется)</h2>
+  <div class="row">
+    <img src="images/detail.jpg" alt="Схема"
+         align="left" border="2" width="240" height="160">
+    <table class="old-table" border="1" cellpadding="8" align="center">
+      <tr><td>Модель A</td><td>1977</td></tr>
+    </table>
+  </div>
+  <div class="clear"></div>
+  <p><b>Ограничение:</b> align и border смешивают оформление с разметкой,
+     при обтекаемом изображении таблица уезжает вправо.</p>
+
+  <h2>Современный вариант</h2>
+  <p>
+    <img class="new-img" src="images/detail.jpg" alt="Схема"
+         width="240" height="160">
+    Обтекание задаётся через <code>float: left</code>, рамка —
+    через <code>border</code>, внешние отступы — через <code>margin</code>.
+  </p>
+  <div class="clear"></div>
+
+  <table class="new-table">
+    <tr><td>Модель A</td><td>1977</td></tr>
+  </table>
+  <p><b>Преимущество:</b> положение, границы и отступы задаются отдельно в CSS,
+     таблица стоит по центру независимо от картинки.</p>
+
+</body>
+</html>

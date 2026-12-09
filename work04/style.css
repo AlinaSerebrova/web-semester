@@ -1,0 +1,102 @@
+
+body {
+  font-family: Arial, sans-serif;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+  line-height: 1.5;
+  color: #222;
+}
+
+h1, h2 { color: #204060; }
+
+a { color: #204060; }
+a:hover { color: #b03030; }
+
+
+/* Главное изображение */
+.hero img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: .5rem;
+}
+
+/* Миниатюры и обтекаемая схема */
+a img,
+.illustration {
+  margin-right: 8px;
+  margin-bottom: 8px;
+  vertical-align: top;
+}
+
+/* Обтекание схемы detail */
+.illustration {
+  float: left;
+  border: 2px solid #456;
+  max-width: 100%;
+}
+
+/* Сброс обтекания */
+.clear {
+  clear: both;
+}
+
+.gallery {
+  padding: 1rem;
+  background-color: #f4f7fa;
+  border-radius: 6px;
+  margin-bottom: 1.5rem;
+}
+
+img[usemap] {
+  display: block;
+  margin: 1rem 0;
+  max-width: 100%;
+  height: auto;
+}
+
+
+table {
+  margin-inline: auto;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+  width: 100%;
+  max-width: 640px;
+}
+
+th, td {
+  border: 1px solid #789;
+  padding: 8px 10px;
+  text-align: left;
+}
+
+th {
+  background-color: #e5eff7;
+}
+
+caption {
+  font-weight: bold;
+  padding-bottom: .5rem;
+  text-align: left;
+}
+
+/* Прокрутка широкой таблицы на узком экране */
+.table-scroll {
+  overflow-x: auto;
+}
+
+.summary {
+  min-width: 34rem;
+}
+
+@media (max-width: 600px) {
+  .illustration {
+    float: none;
+    display: block;
+    margin: 0 0 1rem 0;
+  }
+  table {
+    font-size: 14px;
+  }
+}

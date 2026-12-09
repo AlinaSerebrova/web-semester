@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="240" viewBox="0 0 600 240">
+  <rect x="0" y="0" width="300" height="240" fill="#dcebf5"/>
+  <rect x="300" y="0" width="300" height="240" fill="#d9eee4"/>
+  <text x="85" y="115" font-size="24" fill="#204060">Сравнение</text>
+  <text x="85" y="150" font-size="14" fill="#204060">моделей</text>
+  <text x="420" y="115" font-size="24" fill="#204020">Сводка</text>
+  <text x="420" y="150" font-size="14" fill="#204020">демонстраций</text>
+</svg>

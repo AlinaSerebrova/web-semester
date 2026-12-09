@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Музыкальная студия</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="head">
+    <div class="wrap">
+      <h1>Музыкальная студия</h1>
+      <nav>
+        <ul class="menu">
+          <li><a href="#about">О студии</a></li>
+          <li><a href="#cards">Направления</a></li>
+          <li><a href="#table">Расписание</a></li>
+          <li><a href="#form">Запись</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ===== О студии ===== -->
+    <section id="about">
+      <h2>О студии</h2>
+      <p class="intro">Учебная музыкальная студия для начинающих. Здесь можно выбрать направление и посмотреть расписание. Это демонстрационная страница.</p>
+      <p>Мы принимаем учеников с любым уровнем подготовки. Занятие длится от 45 до 90 минут. Преподаватели помогают развить слух и технику.</p>
+      <ul class="features">
+        <li>Индивидуальные занятия</li>
+        <li>Разбор любимых песен</li>
+        <li>Репетиции в студии</li>
+        <li>Отчётный концерт</li>
+      </ul>
+    </section>
+
+    <!-- ===== Направления (карточки) ===== -->
+    <section id="cards">
+      <h2>Направления</h2>
+      <div class="cards">
+
+        <article class="card">
+          <img class="pic" src="images/guitar.png" alt="Гитара">
+          <h3>Гитара</h3>
+          <p>Аккорды и первые песни.</p>
+        </article>
+
+        <article class="card">
+          <img class="pic" src="images/piano.jpg" alt="Фортепиано">
+          <h3>Фортепиано</h3>
+          <p>Ноты и координация рук.</p>
+        </article>
+
+        <article class="card">
+          <img class="pic" src="images/vocal.jpg" alt="Микрофон">
+          <h3>Вокал</h3>
+          <p>Дыхание и дикция.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== Расписание (таблица) ===== -->
+    <section id="table">
+      <h2>Расписание</h2>
+      <div class="scroll">
+        <table>
+          <caption>Учебные данные</caption>
+          <thead>
+            <tr>
+              <th scope="col">Направление</th>
+              <th scope="col">Преподаватель</th>
+              <th scope="col">День</th>
+              <th scope="col">Минуты</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Гитара</td><td>Смирнов</td><td>Пн</td><td class="num">60</td></tr>
+            <tr><td>Фортепиано</td><td>Ковалёва</td><td>Вт</td><td class="num">60</td></tr>
+            <tr><td>Вокал</td><td>Петрова</td><td>Ср</td><td class="num">45</td></tr>
+            <tr class="ind"><td>Гитара — <b>индивидуально</b></td><td>Смирнов</td><td>Чт</td><td class="num">45</td></tr>
+            <tr class="ind"><td>Вокал — <b>индивидуально</b></td><td>Петрова</td><td>Пт</td><td class="num">45</td></tr>
+            <tr><td>Фортепиано</td><td>Ковалёва</td><td>Сб</td><td class="num">90</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== Форма ===== -->
+    <section id="form">
+      <h2>Учебная форма записи</h2>
+      <p>Демонстрация. Данные не отправляются.</p>
+
+      <form class="fm">
+        <div class="fld">
+          <label for="n">Имя</label>
+          <input id="n" type="text">
+        </div>
+        <div class="fld">
+          <label for="e">Email</label>
+          <input id="e" type="email">
+        </div>
+        <div class="fld">
+          <label for="d">Направление</label>
+          <select id="d">
+            <option>Гитара</option>
+            <option>Фортепиано</option>
+            <option>Вокал</option>
+          </select>
+        </div>
+        <div class="fld">
+          <label for="m">Комментарий</label>
+          <textarea id="m" rows="3"></textarea>
+        </div>
+        <button class="btn" type="button">Демонстрационная кнопка</button>
+        <button class="btn" type="button" disabled>Недоступно</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="wrap foot">Учебный проект</footer>
+
+</body>
+</html>

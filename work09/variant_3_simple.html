@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Вариант 3 — простая форма</title>
+<style>
+ body { font-family: Arial, sans-serif; background: #eef1f5; padding: 24px; }
+ .card { background: #fff; max-width: 540px; margin: 0 auto; padding: 24px 28px; border-radius: 10px; }
+ label { display: block; margin: 12px 0 4px; }
+ input[type="text"], input[type="email"] { width: 100%; padding: 9px; box-sizing: border-box; border: 1px solid #c6ccd4; border-radius: 6px; }
+ .hint { color: #666; font-size: 13px; }
+ .error { color: #d93025; font-size: 13px; display: block; }
+ .invalid { border-color: #d93025; background: #fdf3f2; }
+ button { margin-top: 14px; padding: 10px 24px; background: #1a73e8; color: #fff; border: 0; border-radius: 6px; }
+ button:disabled { background: #9bb8e8; cursor: not-allowed; }
+ .success { background: #e6f4ea; color: #137333; padding: 12px; border-radius: 6px; display: none; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div class="card">
+ <h1>Промокод в честь открытия</h1>
+ <p class="hint">Поля со звёздочкой * обязательны. Подпишитесь на акционную рассылку и получите промокод.</p>
+
+ <form id="form1" novalidate>
+  <!-- Имя: text, required, minlength 2 -->
+  <label for="fio">Имя *</label>
+  <input id="fio" name="fio" type="text" required minlength="2" maxlength="50"
+         placeholder="Иван" title="Имя от 2 до 50 символов">
+  <span class="error" id="err-fio"></span>
+
+  <!-- E-mail: email, required -->
+  <label for="email">E-mail *</label>
+  <input id="email" name="email" type="email" required
+         placeholder="ivan@example.com" title="Формат: name@domain.ru">
+  <span class="error" id="err-email"></span>
+
+  <!-- Согласие: checkbox, required (title добавлен для единообразия) -->
+  <label>
+   <input type="checkbox" id="agree" name="agree" required
+          title="Отметьте, чтобы получать акционные письма">
+   Согласен получать письма *
+  </label>
+  <span class="error" id="err-agree"></span>
+
+  <button type="submit" id="submitBtn">Подписаться</button>
+  <div class="success" id="success"></div>
+ </form>
+</div>
+
+<script>
+// Ссылки на форму и кнопку
+var form = document.getElementById("form1");
+var submitBtn = document.getElementById("submitBtn");
+
+// Правила: поле, id строки-сообщения и тексты ошибок по свойствам validity
+var rules = [
+ { el: form.elements.fio, err: "err-fio",
+   msg: { valueMissing: "Укажите имя.",
+          tooShort: "Имя не короче 2 символов.",
+          tooLong: "Не более 50 символов." } },
+ { el: form.elements.email, err: "err-email",
+   msg: { valueMissing: "Укажите e-mail.",
+          typeMismatch: "Проверьте формат e-mail." } },
+ { el: form.elements.agree, err: "err-agree",
+   msg: { valueMissing: "Подтвердите согласие." } }
+];
+
+// Проверка одного поля: выводит первую сработавшую ошибку
+function checkField(rule) {
+ var span = document.getElementById(rule.err);
+ var key = null, k;
+ for (k in rule.msg) {
+  if (rule.el.validity[k]) { key = k; break; }
+ }
+ span.textContent = key ? rule.msg[key] : "";
+ rule.el.classList.toggle("invalid", key !== null);
+ return key === null;
+}
+
+// Проверка всех полей + блокировка кнопки
+function validateAll() {
+ var ok = true;
+ for (var i = 0; i < rules.length; i++) {
+  if (!checkField(rules[i])) ok = false;
+ }
+ submitBtn.disabled = !ok;
+ return ok;
+}
+
+// Живая проверка при вводе и изменении
+form.addEventListener("input", validateAll);
+form.addEventListener("change", validateAll);
+
+// Отправка: отменяем реальную отправку и показываем подтверждение с данными
+form.addEventListener("submit", function (event) {
+ event.preventDefault();
+ var ok = validateAll();
+ var success = document.getElementById("success");
+ if (ok) {
+  success.innerHTML = "<strong>Готово!</strong><br>" +
+   "Имя: " + form.elements.fio.value + "<br>" +
+   "E-mail: " + form.elements.email.value + "<br>" +
+   "Промокод отправлен на указанный e-mail.";
+  success.style.display = "block";
+  form.reset();
+  submitBtn.disabled = true;
+ } else {
+  success.style.display = "none";
+ }
+});
+
+// Начальная проверка (кнопка заблокирована, пока поля пусты)
+validateAll();
+</script>
+</body>
+</html>

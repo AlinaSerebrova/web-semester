@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>История компьютеров — учебная коллекция</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+  <h1>История компьютеров</h1>
+
+  <p><a href="#item-a">Перейти к строке каталога «Модель A»</a></p>
+
+  <section id="gallery" class="gallery">
+    <h2>Изображения</h2>
+
+    
+    <figure class="hero">
+      <img src="images/cover.jpg"
+           alt="Общий вид экспозиции музея компьютеров"
+           width="800" height="450">
+      <figcaption>Рисунок 1 — общий вид экспозиции</figcaption>
+    </figure>
+
+    
+    <a href="images/early-computer.jpg">
+      <img src="images/early-computer.jpg"
+           alt="Ранний компьютер 1970-х годов"
+           width="320" height="210" loading="lazy">
+    </a>
+
+    
+    <a href="images/mini-pc.jpg">
+      <img src="images/mini-pc.jpg"
+           alt="Современный мини-ПК"
+           width="320" height="210" loading="lazy">
+    </a>
+
+    
+    <img class="illustration" src="images/detail.jpg"
+         alt="Схема компонентов компьютера"
+         width="240" height="160">
+    <p>Схема показывает основные компоненты: процессор, память и устройство ввода.
+       Текст обтекает изображение слева.</p>
+    <div class="clear"></div>
+
+   
+    <figure>
+      <img src="images/plan.svg" usemap="#plan"
+           alt="Схема: слева сравнение, справа сводка"
+           width="600" height="240">
+      <map name="plan">
+        <area shape="rect" coords="0,0,299,239"
+              href="#compare" alt="Перейти к таблице сравнения">
+        <area shape="rect" coords="300,0,599,239"
+              href="#summary" alt="Перейти к таблице сводки">
+      </map>
+      <figcaption>Рисунок 2 — карта: слева сравнение, справа сводка</figcaption>
+    </figure>
+  </section>
+
+  
+  <section id="tables">
+    <h2>Таблицы</h2>
+
+    <table id="catalog">
+      <caption>Каталог моделей компьютеров</caption>
+      <thead>
+        <tr>
+          <th scope="col">Модель</th>
+          <th scope="col">Год выпуска</th>
+          <th scope="col">Страна</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr id="item-a"><th scope="row">Модель A</th><td>1977</td><td>США</td></tr>
+        <tr><th scope="row">Модель Б</th><td>1984</td><td>США</td></tr>
+        <tr><th scope="row">Модель В</th><td>1991</td><td>Япония</td></tr>
+        <tr><th scope="row">Модель Г</th><td>2001</td><td>Китай</td></tr>
+      </tbody>
+    </table>
+
+    
+    <table id="compare">
+      <caption>Сравнение памяти и массы в учебном наборе</caption>
+      <thead>
+        <tr>
+          <th rowspan="2" scope="col">Модель</th>
+          <th colspan="2" scope="colgroup">Характеристики</th>
+        </tr>
+        <tr>
+          <th scope="col">Память, КБ</th>
+          <th scope="col">Масса, кг</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">A</th><td>64</td><td>12</td></tr>
+        <tr><th scope="row">Б</th><td>128</td><td>9</td></tr>
+        <tr><th scope="row">В</th><td>256</td><td>6</td></tr>
+      </tbody>
+    </table>
+
+    <div class="table-scroll">
+      <table id="summary" class="summary">
+        <caption>Расписание демонстраций</caption>
+        <thead>
+          <tr>
+            <th scope="col">День</th>
+            <th scope="col">Утренний сеанс</th>
+            <th scope="col">Вечерний сеанс</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Пн</th><td>2</td><td>1</td></tr>
+          <tr><th scope="row">Вт</th><td>3</td><td>2</td></tr>
+          <tr><th scope="row">Ср</th><td>1</td><td>2</td></tr>
+          <tr><th scope="row">Чт</th><td>2</td><td>3</td></tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row">Итого</th>
+            <td>8</td>
+            <td>8</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>
